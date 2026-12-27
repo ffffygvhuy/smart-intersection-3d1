@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>Smart Intersection 3D</title>
+<meta name="claude:search" content="A realistic 3D simulation of a smart intersection traffic light controller, a logic design student project. Watch cars, pedestrians and an ambulance obey a Mod-16 counter, press the pedestrian request, flip the emergency switch, step through all 16 states, and inspect a 3D breadboard of the circuit. Arabic interface, sunny Egyptian street scene.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<main id="stage"><canvas id="c" aria-label="مشهد ثلاثي الأبعاد للتقاطع"></canvas>
+<header><h1 dir="ltr">Smart Intersection Traffic Light Controller</h1><p>مشروع Logic Design (ELE 143)، هندسة قناة السويس</p></header>
+<div id="mode" role="group" aria-label="الدايرة المشغّلة"><button data-m="tinker">دايرة Tinkercad</button><button data-m="report">تصميم التقرير</button></div>
+<nav id="views" aria-label="الكاميرا"><button data-v="wide" aria-pressed="true">التقاطع</button><button data-v="board">الدايرة</button><button data-v="leon">الليون الزرقا</button><button data-v="street">من الشارع</button><button data-v="top">من فوق</button></nav>
+<p id="note" hidden>القطع من قايمة التقرير، والتوصيل على مستوى البلوكات مش رقم كل رِجل. السلك بينوّر لما الإشارة = 1. دوس على الزرار أو السويتش في الدايرة نفسها.</p>
+<div id="load" role="status"><b>بنجهّز الشارع</b><i><s id="bar"></s></i><span id="pct"></span></div></main>
+<section id="panel" aria-label="لوحة التحكم">
+ <div id="now"><svg id="seg" viewBox="0 0 60 100" role="img" aria-label="العداد"></svg><div><strong id="phase"></strong><span id="sub"></span></div></div>
+ <div id="mid"><div id="strip" dir="ltr" role="group" aria-label="حالات العداد"></div><div id="bits" dir="ltr"></div></div>
+ <div id="btns"><button id="req">طلب عبور مشاة</button><button id="em" aria-pressed="false">طوارئ إسعاف</button><button id="play">إيقاف</button><button id="step">خطوة</button><button id="speed" dir="ltr">1x</button><button id="info">عن المشروع</button></div>
+</section>
+<dialog id="dlg"><h2 dir="ltr">Smart Intersection Traffic Light Controller</h2>
+<p><b>دايرة Tinkercad:</b> متنقولة من صورة الدايرة، والإشارات محسوبة من التوصيل نفسه. الـ 74HC74 الأول مع 04 و08 و32 بيطلّعوا: أخضر، أصفر، أحمر، أصفر. والتاني مع CD4511 بيعدّ 3، 2، 1، 0.</p><p>في الدايرة اتنين 555 منفصلين. هنا فرضنا إن العداد بيتغير كل ثانية والإشارة كل 4 ثواني، لأن قيمة المكثفات مش باينة في الصورة.</p><p><b>تصميم التقرير:</b> العداد Mod-16 بالمعادلات دي، ومعاه الطوارئ وطلب المشاة.</p>
+<pre dir="ltr">T0 = EM'          MG = q3' + EM
+T1 = q0 . EM'     MY = q3 . q2' . q1' . EM'
+T2 = T1 . q1      MR = q3 . (q2 + q1) . EM'
+T3 = T2 . q2      SG = q3 . (q1 XOR q2) . EM'
+WALK = Q . SG     SY = q3 . q2 . q1 . EM'
+D = A - count     SR = q3' + q2' . q1' + EM</pre>
+<h3>الفريق</h3><p dir="ltr">Omar Ehab Mohamed, Mahmoud El Sayed Abdelaal, Mohamed Sobahy, Youssef Ibrahim, Omar Mohamed Hassan. Lecturer: Assoc. Prof. Ahmed Magdy.</p>
+<h3>مصادر الموديلات</h3><p>من مشروع <a href="https://github.com/sneumeier/OpenROUTS3D">OpenROUTS3D</a> على GitHub، برخصة <a href="https://creativecommons.org/licenses/by/3.0/">CC BY</a>. غيّرنا الألوان والمقاسات وقللنا تفاصيل بعض الموديلات، وركّبنا لوحة مصرية على الليون.</p>
+<ul dir="ltr"><li>SEAT León: Scopia Visual Interfaces Systems, s.l. (<a href="http://www.scopia.es">scopia.es</a>)</li><li>Peugeot 308, Renault Scénic: Emmanuel Puybaret / eTeks and Scopia</li><li>Ford Focus: Ruff, simplified by Emmanuel Puybaret / eTeks</li><li>VW New Beetle: katorlegaz collection, author not named in the source</li><li>Ambulance: Poly by Google</li><li>3D engine: <a href="https://threejs.org">three.js</a> (MIT)</li></ul>
+<button id="close">تمام</button></dialog>
+<script type="module" src="app.js"></script></body></html>
